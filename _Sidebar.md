@@ -8,7 +8,7 @@
 - [[Blocking vs NonBlocking IO]]
 
 ##  Deep Dives
-- [[Java-NIO-Selector-Architecture]]
+- [[Java NIO Selector Architecture]]
 
 ##  Code
 - [Examples Repository](https://github.com/SolisDynamics/exploring-java-libraries-1)
