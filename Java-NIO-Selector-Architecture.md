@@ -4,7 +4,7 @@ Keywords: Java NIO, selector tutorial, non-blocking IO Java, Java event loop, Ja
 
 ---
 
-## 🔍 Introduction
+##  Introduction
 
 Java NIO selectors are one of the most powerful — and most misunderstood — components of the standard library.
 
@@ -14,7 +14,7 @@ This gap between **API usage** and **system-level understanding** often leads to
 
 ---
 
-## ⚠️ The Core Problem
+##  The Core Problem
 
 The official Java documentation explains *how to use selectors*, but not *how they behave internally*.
 
@@ -29,7 +29,7 @@ Understanding the internal model is essential for building high-performance syst
 
 ---
 
-## 🧩 What Is a Selector?
+##  What Is a Selector?
 
 A `Selector` allows a single thread to monitor multiple channels for I/O events:
 
@@ -42,7 +42,7 @@ A `Selector` allows a single thread to monitor multiple channels for I/O events:
 
 ---
 
-## 🔄 Core Architecture: The Event Loop
+##  Core Architecture: The Event Loop
 
 At the heart of NIO is the event-driven loop:
 
