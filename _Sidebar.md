@@ -7,6 +7,9 @@
 - [[Thread Pool Mechanics]]
 - [[Blocking vs NonBlocking IO]]
 
+##  Deep Dives
+- [[Java NIO Selector Architecture]]
+
 ##  Code
 - [Examples Repository](https://github.com/SolisDynamics/exploring-java-libraries-1)
 
