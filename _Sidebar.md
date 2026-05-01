@@ -1,18 +1,26 @@
-#  Java Libraries Wiki
+# 📚 Java Libraries Wiki
 
-##  Core Topics
-- [[Java NIO Selector Architecture]]
+## 🧩 Core Systems
+- [[01-Core-Overview]]
+- [[01-NIO-Selector-Architecture]]
+- [[01-NIO-Blocking-vs-NonBlocking]]
+- [[01-NIO-Channel-Buffer-Model]]
 
-##  Systems & Concurrency
-- [[Thread Pool Mechanics]]
-- [[Blocking vs NonBlocking IO]]
+## ⚙️ Concurrency
+- [[02-Concurrency-Overview]]
+- [[02-Thread-Pool-Mechanics]]
+- [[02-ExecutorService-Internals]]
+- [[02-Java-Memory-Model]]
 
-##  Deep Dives
-- [[Java NIO Selector Architecture]]
+## 🧠 Runtime & Reflection
+- [[03-Runtime-Overview]]
+- [[03-Reflection-Internals]]
+- [[03-ClassLoader-Architecture]]
 
-##  Code
-- [Examples Repository](https://github.com/SolisDynamics/exploring-java-libraries-1)
+## 🚀 Performance
+- [[04-Performance-Overview]]
+- [[04-Event-Loop-Design]]
+- [[04-Backpressure-Strategies]]
 
-##  Books
-- [Volume I (Core)](https://solisdynamics.gumroad.com/l/java-libraries-guide-1)
-- [Volume II (Advanced)](https://solisdynamics.gumroad.com/l/java-libraries-guide-2)
+## 📦 Resources
+- [[99-Resources]]
