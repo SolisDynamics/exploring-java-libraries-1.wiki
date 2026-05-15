@@ -615,11 +615,15 @@ Follow the engineers who write the JVM.
 
 Martin Thompson's legendary blog on high-performance engineering.
 
+[![Mechanical Sympathy Blog](https://img.shields.io/badge/Blog-Martin_Thompson-blue?style=flat-square)]()
+
 ---
 
 ## Aleksey Shipilëv's Articles
 
 Deep dives into the Java Memory Model and JVM internals.
+
+[![Shipilëv Articles](https://img.shields.io/badge/Articles-Aleksey_Shipilëv-green?style=flat-square)]()
 
 ---
 
@@ -627,11 +631,15 @@ Deep dives into the Java Memory Model and JVM internals.
 
 Practical masterclasses in scale, resilience, and architecture.
 
+[![Netflix TechBlog](https://img.shields.io/badge/Blog-Netflix-red?style=flat-square)]()
+
 ---
 
 ## Perf and eBPF Documentation
 
 Essential for system-level performance tracing and analysis.
+
+[![Perf & eBPF Docs](https://img.shields.io/badge/Docs-Perf_&_eBPF-orange?style=flat-square)]()
 
 ---
 
