@@ -285,30 +285,6 @@ The loop does three major things:
 
 This is the mechanical core of the reactor.
 
-# 🧠 3. Inside the Event Loop
-
-An event loop is literally a repeating control cycle.
-
-Simplified pseudo-code:
-
-```java
-while (!isShutdown) {
-    Set<SelectionKey> readyKeys = selector.select();
-
-    processSelectedKeys(readyKeys);
-
-    runAllTasks();
-}
-```
-
-The loop does three major things:
-
-1. waits for events from the OS,
-2. processes ready I/O events,
-3. runs scheduled asynchronous tasks.
-
-This is the mechanical core of the reactor.
-
 ### ⚖️ Scheduling, Fairness & The Epoll Bug
 A production-grade Event Loop doesn't just process I/O; it must manage tasks fairly.
 
@@ -544,16 +520,16 @@ Event Loop → Worker Pool → Business Logic
 
 # 🧩 11. Event Loop Architecture Pattern
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/9f91b3da-d3b8-4fd7-a87e-e1e3e5681093" width="60%" alt="Event Loop Architecture Pattern Summary">
-  <br>
-</p>
-
 A production-grade architecture often looks like this:
 
 ```text
 Client Connections ➔ Event Loop ➔ Dispatch ➔ Worker Thread Pool ➔ Business Logic ➔ Response
 ```
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9f91b3da-d3b8-4fd7-a87e-e1e3e5681093" width="60%" alt="Event Loop Architecture Pattern Summary">
+  <br>
+</p>
 
 This separation is critical.
 
