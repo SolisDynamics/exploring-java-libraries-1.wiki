@@ -54,6 +54,14 @@ This page is the final control layer of the `04` series:
 
 ---
 
+### 🌐 The System Level: TCP Windowing & Mechanical Sympathy
+Backpressure doesn't start in Java; it starts in the Operating System. 
+
+* **TCP Window Size:** This is the ultimate low-level backpressure. When the consumer's kernel buffer is full, it advertises a `Window Size` of 0 to the producer, pausing the physical data stream at the network level.
+* **Mechanical Sympathy:** High-performance Java systems must respect this. If the OS says "Stop" via TCP signals, but your Java app ignores this and keeps pulling data from a database, you are creating a memory bomb.
+
+---
+
 # 🧠 1. What Backpressure Actually Means
 
 Backpressure is the controlled resistance a system applies when input arrives faster than output can be processed.
@@ -122,24 +130,15 @@ Backpressure exists to preserve:
 Most overload failures follow the same chain:
 
 ```text
-Demand increases
-↓
-Queue grows
-↓
-Latency increases
-↓
-Retries increase
-↓
-More work arrives
-↓
-System gets slower
-↓
-Timeouts increase
-↓
-More retries happen
-↓
-Collapse
+Demand increases ➞ Queue grows ➞ Latency increases ➞ Retries increase ➞ More work arrives ➞ 
+➞ System gets slower ➞ Timeouts increase ➞ More retries happen ➞ Collapse
 ```
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ed69193c-60fa-49f2-96c1-440db5a48509" width="45%" alt="Overload Spiral Diagram">
+  <br>
+  <em><b>Visual 1.1:</b> The Overload Spiral — demand increase leading to queue growth, retries, and eventual collapse.</em>
+</p>
 
 This is the classic overload spiral.
 
@@ -533,6 +532,12 @@ Good for:
 
 These models are widely used in networking and rate control.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/185f9991-d9dd-4b53-91e7-982b9af40385" width=50%" alt="Token vs Leaky Bucket Diagram">
+  <br>
+  <em><b>Visual 1.2:</b> Token Bucket allows bursts with controlled refill; Leaky Bucket enforces steady outflow.</em>
+</p>
+
 ---
 
 # 🧩 16. Backpressure in Event Loops
@@ -566,6 +571,15 @@ An event loop must never become a dumping ground for unlimited work.
 ---
 
 # ⚡ 17. `OP_WRITE` and Backpressure
+
+### ⚙️ Netty Technical Deep-Dive: High/Low Watermarks
+
+Netty manages backpressure through the `ChannelConfig` using **Watermarks**. This is the bridge between the Event Loop and the hardware.
+
+* **High Watermark (e.g., 64KB):** If the outbound buffer exceeds this, `channel.isWritable()` becomes `false`. The producer **must** stop sending data.
+* **Low Watermark (e.g., 32KB):** Once the buffer drains below this, `channel.isWritable()` becomes `true` again, signaling it's safe to resume.
+
+**⚠️ Pro-Tip:** Ignoring `isWritable()` is the #1 cause of Netty-based `OutOfMemoryError`.
 
 `OP_WRITE` is one of the most important places where backpressure appears in NIO.
 
@@ -642,6 +656,12 @@ Backpressure must be paired with:
 
 Retries without backpressure are a self-inflicted denial of service.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/22aea5f6-4ae7-4ea9-8d16-b986759b0c25" width="70%" alt="Retry Storm Flow Diagram">
+  <br>
+  <em><b>Visual 1.3:</b> Retry Storm — Retries amplify overload, creating a feedback loop that accelerates system failure.</em>
+</p>
+
 ---
 
 # 🧩 20. Circuit Breakers and Backpressure
@@ -715,6 +735,15 @@ Important signals include:
 | Drop Rate           | Whether load shedding is occurring     |
 
 Backpressure is only useful if it is observable.
+
+### 📊 Monitoring Saturation (Micrometer / Prometheus)
+
+Don't just watch "CPU". Monitor these saturation signals to detect backpressure issues:
+
+* `executor_queued_tasks`: Indicates if the worker pool is becoming a bottleneck.
+* `netty_eventloop_pending_tasks`: Shows when the Event Loop is struggling to keep up.
+* `http_server_requests_active`: Reveals request pile‑ups at the gateway level.
+* `jvm_memory_direct_bytes`: Signals Netty’s off‑heap buffers growing due to write stalls.
 
 ---
 
@@ -840,6 +869,18 @@ This model prevents:
 
 Reactive Streams are built around the idea that demand should be explicit, not assumed.
 
+### 🛠️ The Flow API & Reactive Toolbox
+Java 9 standardizes backpressure via `java.util.concurrent.Flow`. The heart of this is the `request(n)` call.
+
+```java
+// The "Pull-Push" Hybrid in Action
+public void onSubscribe(Subscription subscription) {
+    this.subscription = subscription;
+    // Consumer tells Producer: "I have capacity for 10 items right now"
+    subscription.request(10); 
+}
+```
+
 ---
 
 # 🏗️ 28. Backpressure and Event-Driven Systems
@@ -889,24 +930,16 @@ The right strategy depends on the workload and failure mode.
 A robust architecture often looks like this:
 
 ```text
-Client
-↓
-Rate Limiter
-↓
-Event Loop
-↓
-Bounded Queue
-↓
-Worker Pool
-↓
-Circuit Breaker / Timeout Layer
-↓
-Downstream Service
+Client ➞ Rate Limiter ➞ Event Loop ➞ Bounded Queue ➞ Worker Pool ➞ Circuit Breaker / Timeout Layer ➞ Downstream Service
 ```
 
-Each layer has a role.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/68fd627f-a054-478e-b3ed-a00c7d7b0d07" width="40%" alt="Backpressure Pipeline Diagram">
+  <br>
+  <em><b>Visual 1.4:</b> Production Backpressure Pipeline — Client → Gateway → Event Loop → Queue → Worker Pool → Database.</em>
+</p>
 
-If any layer is missing, overload can leak through the system.
+Each layer has a role. If any layer is missing, overload can leak through the system.
 
 ---
 
@@ -941,6 +974,20 @@ Continue exploring:
 * [[02-ExecutorService-Internals]]
 * [[01-NIO-Selector-Architecture]]
 * [[01-NIO-Blocking-vs-NonBlocking]]
+
+---
+
+# 🎨 Visualizing the Ideal Pipeline
+A robust production backpressure chain:
+`Client (Rate Limited) → Gateway (Throttled) → Event Loop (Watermarks) → Queue (Bounded) → Worker (Caller-Runs) → DB (Circuit Breaker)`
+
+---
+
+### 💡 Pro-Tip: The 3-Step Backpressure Check
+When designing a system, ask yourself these three questions:
+1. **Capacity:** If downstream slows down, how fast does my internal queue fill?
+2. **Signaling:** When the queue is full, can I send a "STOP" signal to the Producer?
+3. **Strategy:** If the Producer does not stop, which data can I sacrifice? (Drop, Buffer, or Fail?)
 
 ---
 
