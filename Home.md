@@ -13,7 +13,7 @@ It is a **structured engineering knowledge system** designed to help developers 
 **Target Audience:** This resource is explicitly designed for developers who already know Java syntax but want to understand underlying system behavior. This is **not a tutorial dump** or a quick-fix copy-paste repository.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0b49674a-2507-4e53-94b6-d648ba9e0c3d" width="65%" alt="Java Libraries Overview Diagram">
+  <img src="https://github.com/user-attachments/assets/0b49674a-2507-4e53-94b6-d648ba9e0c3d" width="75%" alt="Java Libraries Overview Diagram">
   <br>
 </p>
 
@@ -24,6 +24,9 @@ It is a **structured engineering knowledge system** designed to help developers 
 ---
 
 ## 🧠 Why This Project Exists
+
+| ⚡ Bottlenecks | 🔒 Concurrency | 🚀 Performance | 🧠 Runtime |
+| :---: | :---: | :---: | :---: |
 
 Modern Java development suffers from a fundamental gap:
 
@@ -53,11 +56,11 @@ This repository + wiki is built as a **serious learning system for engineers**, 
 
 ### 🛠️ What You Will Learn
 By completing this knowledge hub, you will master:
-* **NIO & I/O Flow:** How to design non-blocking systems and multiplexed architectures.
-* **Concurrency Primitives:** How to safely coordinate work using thread pools, locks, and atomic operations.
-* **The Java Memory Model:** How visibility and happens-before relationships govern multi-core execution.
-* **JVM Runtime Mechanics:** How class loading, JIT compilation, and reflection impact system design.
-* **Performance Resilience:** How to apply backpressure, event loops, and Mechanical Sympathy to survive extreme load.
+* ✅ **NIO & I/O Flow:** How to design non-blocking systems and multiplexed architectures.
+* ✅ **Concurrency Primitives:** How to safely coordinate work using thread pools, locks, and atomic operations.
+* ✅ **The Java Memory Model:** How visibility and happens-before relationships govern multi-core execution.
+* ✅ **JVM Runtime Mechanics:** How class loading, JIT compilation, and reflection impact system design.
+* ✅ **Performance Resilience:** How to apply backpressure, event loops, and Mechanical Sympathy to survive extreme load.
 
 ---
 
@@ -81,9 +84,9 @@ We focus on:
 
 The philosophy is simple:
 
-> **Understand the system first. Then write the code.**
-
-That is the difference between memorizing Java and engineering with Java.
+> [!IMPORTANT]
+> **"Understand the system first. Then write the code."**
+> *That is the difference between memorizing Java and engineering with Java.*
 
 ---
 
@@ -92,7 +95,7 @@ That is the difference between memorizing Java and engineering with Java.
 This Wiki is structured like a **technical architecture map**, not a blog.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9ef06f7d-0809-4e00-93f1-8ffe11d2a247" width="65%" alt="Knowledge Map Diagram">
+  <img src="https://github.com/user-attachments/assets/9ef06f7d-0809-4e00-93f1-8ffe11d2a247" width="75%" alt="Knowledge Map Diagram">
   <br>
 </p>
 
@@ -213,36 +216,17 @@ This Wiki works best when used as a guided path, not as random reference materia
 
 ### 🟢 The Beginner Path (Start Order)
 Focus on understanding the landscape before diving into the code.
-* **Path:** `[[01-Core-Overview]]` ➞ `[[02-Concurrency-Overview]]` ➞ `[[03-Runtime-Overview]]` ➞ `[[04-Performance-Overview]]`
+* **Path:** ![Beginner](https://img.shields.io/badge/Step-1-green?style=flat-square) `[[01-Core-Overview]]` ➞ `[[02-Concurrency-Overview]]` ➞ `[[03-Runtime-Overview]]` ➞ `[[04-Performance-Overview]]`
 
 ### 🟡 The Intermediate Path (Deepening Order)
 Learn how major subsystems behave and interact under standard conditions.
-* **Path:** `[[01-NIO-Channel-Buffer-Model]]` ➞ `[[02-Thread-Pool-Mechanics]]` ➞ `[[03-Reflection-Internals]]` ➞ `[[01-NIO-Blocking-vs-NonBlocking]]`
+* **Path:** ![Intermediate](https://img.shields.io/badge/Step-2-yellow?style=flat-square) `[[01-NIO-Channel-Buffer-Model]]` ➞ `[[02-Thread-Pool-Mechanics]]` ➞ `[[03-Reflection-Internals]]` ➞ `[[01-NIO-Blocking-vs-NonBlocking]]`
 
 ### 🔴 The Advanced Path (Reference Order)
 Understand bottlenecks, extreme scale, and resilience patterns.
-* **Path:** `[[01-NIO-Selector-Architecture]]` ➞ `[[02-Java-Memory-Model]]` ➞ `[[04-Event-Loop-Design]]` ➞ `[[04-Backpressure-Strategies]]`
+* **Path:** ![Advanced](https://img.shields.io/badge/Step-3-red?style=flat-square) `[[01-NIO-Selector-Architecture]]` ➞ `[[02-Java-Memory-Model]]` ➞ `[[04-Event-Loop-Design]]` ➞ `[[04-Backpressure-Strategies]]`
 
 Focus on performance, architecture, and system behavior under load.
-
----
-
-## 📚 The Complete Deep Layer (Full System)
-
-This Wiki represents only a small portion of the full research.
-
-The complete system includes:
-
-* full architectural breakdowns
-* extended real-world scenarios
-* advanced performance strategies
-* production-grade design patterns
-* JVM control flags
-* runtime behavior models
-* concurrency failure modes
-* overload control strategies
-
-The goal is not just to read the pages. The goal is to build a mental model that scales with the complexity of real systems.
 
 ---
 
@@ -257,12 +241,11 @@ This Wiki represents only a small portion of the full research. The complete sys
 
 | 🛒 Store | Direct Access Link |
 | --- | --- |
-| **Gumroad** | [🚀 Get Immediate Access](https://solisdynamics.gumroad.com/l/java-libraries-guide-1) |
-| **Leanpub** | [📖 Read on Leanpub](https://leanpub.com/java-libraries-guide-1) |
-| **Amazon** | [📦 Order on Amazon](https://www.amazon.com/dp/B0GWWXB5BV) |
-| **Google Play** | [📱 Digital Edition](https://play.google.com/store/books/details?id=xKDPEQAAQBAJ) |
-
-* **💻 Code Repository:** [Exploring Java Libraries 1](https://github.com/SolisDynamics/exploring-java-libraries-1)
+| **Gumroad** | [![Gumroad](https://img.shields.io/badge/Get_on-Gumroad-gold?style=for-the-badge&logo=gumroad)](https://solisdynamics.gumroad.com/l/java-libraries-guide-1) |
+| **Leanpub** | [![Leanpub](https://img.shields.io/badge/Read_on-Leanpub-black?style=for-the-badge&logo=leanpub)](https://leanpub.com/java-libraries-guide-1) |
+| **Amazon** | [![Amazon](https://img.shields.io/badge/Order_on-Amazon-orange?style=for-the-badge&logo=amazon)](https://www.amazon.com/dp/B0GWWXB5BV) |
+| **Google Play** | [![Google Play](https://img.shields.io/badge/Digital-Google_Play-blue?style=for-the-badge&logo=googleplay)](https://play.google.com/store/books/details?id=xKDPEQAAQBAJ) |
+| **💻 Code Repository 1** | [![Code Repository](https://img.shields.io/badge/Explore_on-GitHub-black?style=for-the-badge&logo=github)](https://github.com/SolisDynamics/exploring-java-libraries-1)|
 
 ---
 
@@ -273,12 +256,11 @@ This Wiki represents only a small portion of the full research. The complete sys
 
 | 🛒 Store | Direct Access Link |
 | --- | --- |
-| **Gumroad** | [🚀 Get Immediate Access](https://solisdynamics.gumroad.com/l/java-libraries-guide-2) |
-| **Leanpub** | [📖 Read on Leanpub](https://leanpub.com/java-libraries-guide-2) |
-| **Amazon** | [📦 Order on Amazon](https://www.amazon.com/dp/B0GX321MRH) |
-| **Google Play** | [📱 Digital Edition](https://play.google.com/store/books/details?id=gBHUEQAAQBAJ) |
-
-* **💻 Code Repository:** [Exploring Java Libraries 2](https://github.com/SolisDynamics/exploring-java-libraries-2)
+| **Gumroad** | [![Gumroad](https://img.shields.io/badge/Get_on-Gumroad-gold?style=for-the-badge&logo=gumroad)](https://solisdynamics.gumroad.com/l/java-libraries-guide-2) |
+| **Leanpub** | [![Leanpub](https://img.shields.io/badge/Read_on-Leanpub-black?style=for-the-badge&logo=leanpub)](https://leanpub.com/java-libraries-guide-2) |
+| **Amazon** | [![Amazon](https://img.shields.io/badge/Order_on-Amazon-orange?style=for-the-badge&logo=amazon)](https://www.amazon.com/dp/B0GX321MRH) |
+| **Google Play** | [![Google Play](https://img.shields.io/badge/Digital-Google_Play-blue?style=for-the-badge&logo=googleplay)](https://play.google.com/store/books/details?id=gBHUEQAAQBAJ) |
+| **💻 Code Repository 2** | [![Code Repository](https://img.shields.io/badge/Explore_on-GitHub-black?style=for-the-badge&logo=github)](https://github.com/SolisDynamics/exploring-java-libraries-2)
 
 ---
 
@@ -292,54 +274,49 @@ This Wiki represents only a small portion of the full research. The complete sys
 
 ## 🤝 Community & Contributions
 
-This project is intended to be useful, reusable, and extensible.
+This project is a **living engineering ecosystem**. It is designed to be extensible, reusable, and driven by real-world production experience. We don't just welcome code; we welcome **architectural wisdom**.
 
-Useful contributions include:
+### 🛠️ How You Can Contribute
+| Category | Contribution Type | Impact |
+| :--- | :--- | :--- |
+| 🛡️ **Precision** | Corrections & Clarifications | Improves technical accuracy and readability. |
+| 🧪 **Evidence** | Performance Notes & Benchmarks | Validates theoretical behavior with real metrics. |
+| 🏛️ **Design** | Architecture Improvements | Refines system patterns and failure mode analysis. |
+| 🛡️ **Edge Cases** | Production Lessons Learned | Helps the community survive "unknown unknowns." |
 
-* corrections
-* clarifications
-* examples
-* performance notes
-* architecture improvements
-* edge cases
-* additional references
-* production lessons learned
+<br>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c0a02629-5b31-48a0-ad39-26dc2b8f3cbf" width="100%" alt="Community Collaboration Diagram">
+  <br>
+</p>
 
-The Wiki becomes stronger when it reflects real engineering experience.
+> [!TIP]
+> **The Wiki becomes stronger when it reflects real engineering experience.** > Whether it's a minor typo or a major architectural edge case, every contribution helps bridge the gap between Java syntax and system engineering.
 
 ---
 
 ## ⚠️ Important Note
 
-This is **not** a beginner tutorial repository.
-
-If you are looking for quick copy-paste solutions, this system may feel unusually deep.
-
-If your goal is to:
-
-* understand how Java works under real load
-* design scalable systems
-* debug performance issues
-* reason about concurrency correctly
-* build strong architectural intuition
-
-then you are in the right place.
+> [!WARNING]  
+> ⚠️ This is **not** a beginner tutorial repository.  
+> If you are searching for quick copy‑paste solutions, this system may feel unusually deep.  
+>  
+> ✅ If your goal is to:  
+> - understand how Java behaves under **real load**  
+> - design **scalable architectures**  
+> - debug **complex performance issues**  
+> - reason about **concurrency with precision**  
+> - build **strong architectural intuition**  
+>  
+> ➡️ Then you are in the right place.
 
 ---
 
 ## 🚀 Start Here
 
-If you are new to the system, begin with:
+[![Start Learning](https://img.shields.io/badge/Begin_Mastery-01--Core--Overview-blue?style=for-the-badge&logo=gitbook)](https://github.com/SolisDynamics/exploring-java-libraries-1/wiki/01-Core-Overview)
 
-* [[01-Core-Overview]]
-* [[02-Concurrency-Overview]]
-* [[03-Runtime-Overview]]
-
-If you already know the basics, start with:
-
-* [[01-NIO-Selector-Architecture]]
-* [[02-Thread-Pool-Mechanics]]
-* [[04-Performance-Overview]]
+*Then follow the Knowledge Map paths outlined above.*
 
 ---
 
@@ -354,3 +331,7 @@ It separates:
 This Wiki exists to help you make that transition.
 
 ---
+<p align="center">
+  <em>Maintained by engineers, for engineers.</em><br>
+  <em>© 2026 SolisDynamics — Java Libraries Wiki</em>
+</p>
