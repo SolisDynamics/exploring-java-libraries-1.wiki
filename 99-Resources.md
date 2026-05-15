@@ -615,7 +615,7 @@ Follow the engineers who write the JVM.
 
 Martin Thompson's legendary blog on high-performance engineering.
 
-[![Mechanical Sympathy Blog](https://img.shields.io/badge/Blog-Martin_Thompson-blue?style=flat-square)]()
+[![Mechanical Sympathy Blog](https://img.shields.io/badge/Blog-Martin_Thompson-blue?style=flat-square)](https://mechanical-sympathy.blogspot.com/)
 
 ---
 
@@ -623,7 +623,7 @@ Martin Thompson's legendary blog on high-performance engineering.
 
 Deep dives into the Java Memory Model and JVM internals.
 
-[![Shipilëv Articles](https://img.shields.io/badge/Articles-Aleksey_Shipilëv-green?style=flat-square)]()
+[![Shipilëv Articles](https://img.shields.io/badge/Articles-Aleksey_Shipilëv-green?style=flat-square)](https://shipilev.net/)
 
 ---
 
@@ -631,7 +631,7 @@ Deep dives into the Java Memory Model and JVM internals.
 
 Practical masterclasses in scale, resilience, and architecture.
 
-[![Netflix TechBlog](https://img.shields.io/badge/Blog-Netflix-red?style=flat-square)]()
+[![Netflix TechBlog](https://img.shields.io/badge/Blog-Netflix-red?style=flat-square)](https://netflixtechblog.com/)
 
 ---
 
@@ -639,7 +639,7 @@ Practical masterclasses in scale, resilience, and architecture.
 
 Essential for system-level performance tracing and analysis.
 
-[![Perf & eBPF Docs](https://img.shields.io/badge/Docs-Perf_&_eBPF-orange?style=flat-square)]()
+[![Perf & eBPF Docs](https://img.shields.io/badge/Docs-Perf_%26_eBPF-orange?style=flat-square)](https://www.brendangregg.com/linuxperf.html)
 
 ---
 
