@@ -176,11 +176,3 @@ Monitoring saturation patterns is more important than raw CPU usage.
 8. Consider virtual threads for I/O-heavy workloads, but still enforce resource limits.
 
 ---
-
-## 💬 Final Thought
-
-Thread pools are not just about running tasks concurrently — they are **concurrency control systems**. Queue choice, pool sizing, rejection handling, and isolation define how your application behaves under stress. Misconfigured pools are ticking time bombs; well-designed pools are the backbone of scalable, resilient systems.  
-
-> “A thread pool is fundamentally a: Concurrency Control System, not merely a task runner.”
-
----
