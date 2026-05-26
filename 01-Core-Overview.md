@@ -65,6 +65,14 @@ This page provides the conceptual map for the entire Core Systems section.
 
 If you understand this page properly, the rest of the wiki becomes dramatically easier to reason about.
 
+<br>
+
+### 📍 Quick Navigation
+| [🏛️ Data Flow Architecture](#-3-the-architecture-of-data-flow) | [⚙️ BIO vs NIO](#-6-bio-vs-nio--the-fundamental-tradeoff) | [🧠 Selector Mechanics](#-8-selector-architecture-overview) | [⚡ Zero-Copy](#-11-zero-copy) |
+| :--- | :--- | :--- | :--- |
+
+<br>
+
 ---
 
 # 🧠 1. What “Core Systems” Means
@@ -142,11 +150,22 @@ That coordination model is what Core Systems is all about.
 
 # 🏛️ 3. The Architecture of Data Flow
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7ed1e5c3-5a23-4231-ba93-607e7d52bc8b" width="85%" alt="Kernel vs User Space Data Flow Pipeline">
+  <br>
+  <em>Visual 1: The boundary between JVM User Space and OS Kernel Space during an I/O operation.</em>
+</p>
+
 To engineer high-performance systems, you must understand the journey of a single byte.
 
 ---
 
 ## Step 1 — Hardware to Kernel Space
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/edf1bb35-2b69-4311-864e-2c227e6c7277" width="85%" alt="Diagram showing kernel space buffers, user space, and syscall boundary">
+  <br>
+</p>
 
 When data arrives over the network:
 
@@ -195,6 +214,11 @@ Examples include:
 
 ## Step 3 — Context Switching
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9456a5c4-41e7-4e18-8649-14fd5f919723" width="70%" alt="Context switch steps: user->kernel->user and associated costs">
+  <br>
+</p>
+
 System calls are expensive.
 
 Why?
@@ -213,6 +237,10 @@ This process is called:
 ```text
 Context Switching
 ```
+
+> [!IMPORTANT]
+> 🔄 **Context Switching**
+> The costly process where the CPU must pause user-mode execution, save state, switch into kernel mode, execute the I/O system call, and switch back. This is the primary hidden cost of poorly designed I/O.
 
 Context switching is one of the hidden costs of poorly designed I/O systems.
 
@@ -361,6 +389,11 @@ Example failure modes:
 - CPU overhead from context switching
 
 ---
+
+> [!NOTE]
+> **Virtual Threads (Project Loom)**  
+> Modern JVMs (JDK 21+) introduce **Virtual Threads** (JEP 444). Virtual threads dramatically reduce the cost of blocking I/O by providing lightweight, user-mode threads. This makes **Blocking I/O** viable at much larger scale than traditional OS threads.  
+> **Caveat:** Event-driven NIO architectures remain essential for frameworks and libraries optimized for minimal latency and fine-grained control (Netty, Vert.x). Evaluate Virtual Threads vs NIO based on workload characteristics.
 
 # 📗 Phase 2 — NIO (Non-Blocking I/O)
 
@@ -577,6 +610,11 @@ Important properties:
 
 Understanding buffers is essential for performance engineering.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ccba103a-7a74-44da-8905-a038c3986c00" width="65%" alt="Heap vs Direct ByteBuffer memory flow and copy points">
+  <br>
+</p>
+
 ---
 
 ## Selectors
@@ -602,6 +640,47 @@ It stores:
 - interest operations
 - readiness state
 - channel association
+
+---
+
+```java
+// Minimal NIO Event Loop skeleton (register, select, process, cleanup)
+Selector selector = Selector.open();
+ServerSocketChannel server = ServerSocketChannel.open();
+server.configureBlocking(false);
+server.bind(new InetSocketAddress(8080));
+server.register(selector, SelectionKey.OP_ACCEPT);
+
+while (!Thread.currentThread().isInterrupted()) {
+  int ready = selector.select(); // blocking; use select(timeout) if needed
+  if (ready == 0) continue;
+  Iterator<SelectionKey> it = selector.selectedKeys().iterator();
+  while (it.hasNext()) {
+    SelectionKey key = it.next();
+    it.remove(); // critical: avoid re-processing
+    try {
+      if (!key.isValid()) continue;
+      if (key.isAcceptable()) {
+        ServerSocketChannel s = (ServerSocketChannel) key.channel();
+        SocketChannel client = s.accept();
+        client.configureBlocking(false);
+        client.register(selector, SelectionKey.OP_READ, ByteBuffer.allocateDirect(4096));
+      } else if (key.isReadable()) {
+        SocketChannel client = (SocketChannel) key.channel();
+        ByteBuffer buf = (ByteBuffer) key.attachment();
+        int r = client.read(buf);
+        if (r == -1) { client.close(); continue; }
+        // flip/process/compact as appropriate
+      } else if (key.isWritable()) {
+        // write from buffer
+      }
+    } catch (IOException ex) {
+      key.cancel();
+      try { key.channel().close(); } catch (IOException ignore) {}
+    }
+  }
+}
+```
 
 ---
 
@@ -641,6 +720,11 @@ The event loop repeatedly:
 4. continues looping
 
 ---
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/aaea8e0e-d4cd-4294-9c18-fcb76dde918f" width="65%" alt="Event loop diagram showing select, ready set, dispatch, and cleanup">
+  <br>
+</p>
 
 ## Typical Lifecycle
 
@@ -783,36 +867,42 @@ Ignoring these realities creates systems that technically function but perform p
 
 ---
 
-# ⚡ 11. Zero-Copy
+## ⚡ 11. Zero-Copy
 
-One of the most important optimization concepts in modern I/O systems is:
+One of the most important optimization concepts in modern I/O systems is **Zero-Copy**. 
 
-```text
-Zero-Copy
-```
+Normally, data transfer requires moving data across multiple memory boundaries:
+`Disk` → `Kernel Buffer` → `JVM Buffer` → `Socket Buffer`
 
-Normally data transfer requires:
+Zero-copy reduces these unnecessary transfers by eliminating the user-space hop entirely.
 
-```text
-Disk → Kernel Buffer → JVM Buffer → Socket Buffer
-```
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c5d33927-f1bc-47fb-903d-d8b4a16c887f" width="60%" alt="Zero-copy transfer path using transferTo/sendfile to avoid JVM copies">
+  <br>
+</p>
 
-Zero-copy reduces unnecessary transfers.
+> [!TIP]
+> ⚡ **How Zero-Copy Works**
+> Normally, data transfers from Disk → Kernel Buffer → JVM Buffer (User Space) → Kernel Socket Buffer. Zero-Copy eliminates the JVM User Space hop entirely.
+>
+> ```text
+> Traditional: Disk → Kernel Buffer ↗ JVM Buffer ↘ Socket Buffer
+> Zero-Copy:   Disk → Kernel Buffer ──────────────→ Socket Buffer
+>                   (Direct OS-level transfer, no JVM copy)
+> ```
 
-Example API:
+### Example API
+In Java, this high-performance data transfer is achieved using:
+* `FileChannel.transferTo()`
+* `FileChannel.transferFrom()`
 
-```java
-FileChannel.transferTo()
-```
+This allows the Operating System to move data directly between file descriptors without passing it through the application memory.
 
-This allows the OS to move data directly between file descriptors.
-
-Benefits:
-
-- fewer memory copies
-- lower CPU usage
-- reduced context switching
-- higher throughput
+### Benefits
+* **Fewer memory copies:** Data doesn't enter the JVM user space unnecessarily.
+* **Lower CPU usage:** Saves CPU cycles by avoiding redundant data duplication.
+* **Reduced context switching:** Minimizes the expensive transitions between OS Kernel Mode and User Mode.
+* **Higher throughput:** Maximizes the utilization of network and disk hardware capacity.
 
 ---
 
@@ -888,21 +978,21 @@ Whenever external data enters the JVM:
 Core Systems are involved
 ```
 
+* **Web Servers (Tomcat / Netty):** Use NIO Event Loops to handle tens of thousands of concurrent HTTP requests without exhausting memory.
+* **Streaming Platforms (Kafka):** Heavily rely on OS-level `Zero-Copy` (`FileChannel.transferTo()`) to blast messages from disk to network at gigabytes per second.
+* **API Gateways (Spring Cloud Gateway / Zuul):** Use non-blocking architecture to route traffic without holding threads hostage during downstream latency.
+
 ---
 
 # 📋 14. Practical Architectural Checklist
 
 When evaluating a Java I/O design, ask:
 
-- Is the operation blocking or non-blocking?
-- How many threads are waiting?
-- Are buffers reused?
-- How many memory copies occur?
-- Is readiness separated from processing?
-- Are event loops protected from blocking work?
-- Is the design aligned with actual workload characteristics?
-- Does the architecture scale under high concurrency?
-- Are OS-level primitives being used efficiently?
+* ✅ **Execution:** Is the operation strictly blocking or non-blocking?
+* ✅ **Memory:** Are `ByteBuffers` being reused, or is there high allocation pressure?
+* ✅ **Thread Safety:** Is the Event Loop strictly protected from blocking database/file calls?
+* ✅ **Data Movement:** Are there unnecessary memory copies between Kernel and User Space?
+* ✅ **OS Primitives:** Is the system properly utilizing `epoll`/`kqueue` under the hood?
 
 If these questions cannot be answered clearly:
 
@@ -918,14 +1008,14 @@ This page is the conceptual foundation for the rest of the Core Systems section.
 
 Continue with:
 
-- 👉 `[[01-NIO-Blocking-vs-NonBlocking]]`
-  Understand the mechanics of thread suspension, waiting, and readiness coordination.
+* 👉 [![Blocking vs NonBlocking](https://img.shields.io/badge/Topic-Blocking_vs_NonBlocking-blue?style=flat-square)]([[01-NIO-Blocking-vs-NonBlocking]]) 
+  *Understand the mechanics of thread suspension, waiting, and readiness coordination.*
 
-- 👉 `[[01-NIO-Channel-Buffer-Model]]`
-  Learn how memory, buffers, channels, and data movement actually work.
+* 👉 [![Channel Buffer Model](https://img.shields.io/badge/Topic-Channel_Buffer_Model-green?style=flat-square)]([[01-NIO-Channel-Buffer-Model]]) 
+  *Learn how memory, buffers, channels, and data movement actually work.*
 
-- 👉 `[[01-NIO-Selector-Architecture]]`
-  Understand how selectors, event loops, and OS polling systems coordinate massive scale.
+* 👉 [![Selector Architecture](https://img.shields.io/badge/Topic-Selector_Architecture-purple?style=flat-square)]([[01-NIO-Selector-Architecture]]) 
+  *Understand how selectors, event loops, and OS polling systems coordinate massive scale.*
 
 These pages are not isolated topics.
 
@@ -953,6 +1043,7 @@ then you can reason about the entire stack with dramatically more precision.
 ---
 
 <p align="center">
+  <em>🧩 From bytes to business logic — mastery begins at the core.</em><br>
   <em>Understand the boundary. Master the system.</em><br>
   <em>© 2026 SolisDynamics — Java Libraries Wiki</em>
 </p>
