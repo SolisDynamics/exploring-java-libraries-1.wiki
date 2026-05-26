@@ -65,13 +65,9 @@ This page provides the conceptual map for the entire Core Systems section.
 
 If you understand this page properly, the rest of the wiki becomes dramatically easier to reason about.
 
-<br>
-
 ### 📍 Quick Navigation
-| [🏛️ Data Flow Architecture](#-3-the-architecture-of-data-flow) | [⚙️ BIO vs NIO](#-6-bio-vs-nio--the-fundamental-tradeoff) | [🧠 Selector Mechanics](#-8-selector-architecture-overview) | [⚡ Zero-Copy](#-11-zero-copy) |
+| [Data Flow Architecture](#3-the-architecture-of-data-flow) | [BIO vs NIO](#6-bio-vs-nio--the-fundamental-tradeoff) | [Selector Mechanics](#8-selector-architecture-overview) | [Zero-Copy](#11-zero-copy) |
 | :--- | :--- | :--- | :--- |
-
-<br>
 
 ---
 
@@ -163,7 +159,7 @@ To engineer high-performance systems, you must understand the journey of a singl
 ## Step 1 — Hardware to Kernel Space
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/edf1bb35-2b69-4311-864e-2c227e6c7277" width="85%" alt="Diagram showing kernel space buffers, user space, and syscall boundary">
+  <img src="https://github.com/user-attachments/assets/edf1bb35-2b69-4311-864e-2c227e6c7277" width="75%" alt="Diagram showing kernel space buffers, user space, and syscall boundary">
   <br>
 </p>
 
@@ -664,6 +660,7 @@ while (!Thread.currentThread().isInterrupted()) {
         ServerSocketChannel s = (ServerSocketChannel) key.channel();
         SocketChannel client = s.accept();
         client.configureBlocking(false);
+        // Note: In production, borrow from a Buffer Pool instead of allocating on every accept!
         client.register(selector, SelectionKey.OP_READ, ByteBuffer.allocateDirect(4096));
       } else if (key.isReadable()) {
         SocketChannel client = (SocketChannel) key.channel();
@@ -781,6 +778,11 @@ Failure to remove keys causes repeated event processing.
 # ⚠️ 9. Critical Performance Pitfalls
 
 ---
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c4f98485-f6fe-4353-b3ac-e2788b080686" width="65%" alt="CPU usage comparison: busy loop (selectNow) vs blocking select()">
+  <br>
+</p>
 
 ## Busy Looping
 
@@ -960,6 +962,11 @@ Examples:
 
 # 📊 13. Production Relevance
 
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/5a44f466-6e9b-4a54-a568-47606249d759" width="70%" alt="Logos and short notes: Netty, Tomcat, Kafka — how they use I/O models">
+  <br>
+</p>
+
 Core Systems concepts appear everywhere:
 
 - web servers
@@ -986,6 +993,11 @@ Core Systems are involved
 
 # 📋 14. Practical Architectural Checklist
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a81f05a3-e7e0-4c92-8831-87aa85af1299" width="70%" alt="Decision matrix mapping workload types to recommended I/O model">
+  <br>
+</p>
+
 When evaluating a Java I/O design, ask:
 
 * ✅ **Execution:** Is the operation strictly blocking or non-blocking?
@@ -1008,13 +1020,13 @@ This page is the conceptual foundation for the rest of the Core Systems section.
 
 Continue with:
 
-* 👉 [![Blocking vs NonBlocking](https://img.shields.io/badge/Topic-Blocking_vs_NonBlocking-blue?style=flat-square)]([[01-NIO-Blocking-vs-NonBlocking]]) 
+* 👉 [![Blocking vs NonBlocking](https://img.shields.io/badge/Topic-Blocking_vs_NonBlocking-blue?style=flat-square)](01-NIO-Blocking-vs-NonBlocking) 
   *Understand the mechanics of thread suspension, waiting, and readiness coordination.*
 
-* 👉 [![Channel Buffer Model](https://img.shields.io/badge/Topic-Channel_Buffer_Model-green?style=flat-square)]([[01-NIO-Channel-Buffer-Model]]) 
+* 👉 [![Channel Buffer Model](https://img.shields.io/badge/Topic-Channel_Buffer_Model-green?style=flat-square)](01-NIO-Channel-Buffer-Model) 
   *Learn how memory, buffers, channels, and data movement actually work.*
 
-* 👉 [![Selector Architecture](https://img.shields.io/badge/Topic-Selector_Architecture-purple?style=flat-square)]([[01-NIO-Selector-Architecture]]) 
+* 👉 [![Selector Architecture](https://img.shields.io/badge/Topic-Selector_Architecture-purple?style=flat-square)](01-NIO-Selector-Architecture) 
   *Understand how selectors, event loops, and OS polling systems coordinate massive scale.*
 
 These pages are not isolated topics.
@@ -1039,11 +1051,9 @@ If you understand:
 
 then you can reason about the entire stack with dramatically more precision.
 
-
 ---
 
 <p align="center">
-  <em>🧩 From bytes to business logic — mastery begins at the core.</em><br>
   <em>Understand the boundary. Master the system.</em><br>
   <em>© 2026 SolisDynamics — Java Libraries Wiki</em>
 </p>
