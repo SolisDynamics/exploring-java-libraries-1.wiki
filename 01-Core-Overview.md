@@ -65,10 +65,6 @@ This page provides the conceptual map for the entire Core Systems section.
 
 If you understand this page properly, the rest of the wiki becomes dramatically easier to reason about.
 
-### 📍 Quick Navigation
-| [Data Flow Architecture](#3-the-architecture-of-data-flow) | [BIO vs NIO](#6-bio-vs-nio--the-fundamental-tradeoff) | [Selector Mechanics](#8-selector-architecture-overview) | [Zero-Copy](#11-zero-copy) |
-| :--- | :--- | :--- | :--- |
-
 ---
 
 # 🧠 1. What “Core Systems” Means
