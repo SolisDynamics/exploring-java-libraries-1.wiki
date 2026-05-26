@@ -1355,35 +1355,6 @@ Continue exploring:
 
 ---
 
-# 📘 Full Architectural System
-
-This article is part of the:
-
-```text
-Exploring Java Libraries
-```
-
-research system.
-
-The full deep-dive expands into:
-
-- HotSpot internals
-- Graal compiler architecture
-- JVM bytecode engine
-- safepoint coordination
-- GC algorithms
-- runtime profiling
-- JIT heuristics
-- lock optimization
-- deoptimization mechanics
-- Loom scheduler internals
-- Panama foreign memory
-- JVM benchmarking
-- runtime observability
-- adaptive optimization systems
-
----
-
 # 💬 Final Thought
 
 Most developers think Java execution is:
