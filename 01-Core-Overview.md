@@ -611,7 +611,7 @@ Important properties:
 Understanding buffers is essential for performance engineering.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ccba103a-7a74-44da-8905-a038c3986c00" width="65%" alt="Heap vs Direct ByteBuffer memory flow and copy points">
+  <img src="https://github.com/user-attachments/assets/ccba103a-7a74-44da-8905-a038c3986c00" width="85%" alt="Heap vs Direct ByteBuffer memory flow and copy points">
   <br>
 </p>
 
@@ -722,7 +722,7 @@ The event loop repeatedly:
 ---
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/aaea8e0e-d4cd-4294-9c18-fcb76dde918f" width="65%" alt="Event loop diagram showing select, ready set, dispatch, and cleanup">
+  <img src="https://github.com/user-attachments/assets/aaea8e0e-d4cd-4294-9c18-fcb76dde918f" width="85%" alt="Event loop diagram showing select, ready set, dispatch, and cleanup">
   <br>
 </p>
 
@@ -877,7 +877,7 @@ Normally, data transfer requires moving data across multiple memory boundaries:
 Zero-copy reduces these unnecessary transfers by eliminating the user-space hop entirely.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c5d33927-f1bc-47fb-903d-d8b4a16c887f" width="60%" alt="Zero-copy transfer path using transferTo/sendfile to avoid JVM copies">
+  <img src="https://github.com/user-attachments/assets/c5d33927-f1bc-47fb-903d-d8b4a16c887f" width="80%" alt="Zero-copy transfer path using transferTo/sendfile to avoid JVM copies">
   <br>
 </p>
 
